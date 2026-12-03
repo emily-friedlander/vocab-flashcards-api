@@ -35,7 +35,7 @@ All `/words` and `/define` requests need this header:
 Authorization: Bearer <APP_PASSWORD>
 ```
 
-If `APP_PASSWORD` is not set, those routes refuse every request. `/health` is public. There is no limit on repeated password attempts, so password length matters.
+If `APP_PASSWORD` is not set, those routes refuse every request. `/health` is public. Repeated wrong passwords are temporarily blocked. Still use a long, random password.
 
 ## Endpoints
 
