@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const requireAuth = require('./auth');
 const wordsRouter = require('./routes/words');
 const defineRouter = require('./routes/define');
 
@@ -12,8 +13,8 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/words', wordsRouter);
-app.use('/define', defineRouter);
+app.use('/words', requireAuth, wordsRouter);
+app.use('/define', requireAuth, defineRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'not found' });
